@@ -604,11 +604,12 @@
     deepseek:'<span class="anim cursor-diamond"></span>',
     solstice:'<span class="anim gear"></span><span class="anim tw" style="left:18%;top:18%;animation-delay:.3s"></span><span class="anim tw" style="left:76%;top:26%;animation-delay:1.1s"></span><span class="anim tw" style="left:64%;top:12%;animation-delay:1.8s"></span>',
     threekings:'<span class="anim flagwrap"><span class="flagpole"></span><span class="flag"></span></span>',
-    figaro:'<span class="anim sand" style="left:63%;top:52%"></span><span class="anim sand" style="left:65%;top:54%;animation-delay:.9s"></span><span class="anim sand" style="left:61.5%;top:53%;animation-delay:1.7s"></span><span class="anim tw" style="left:20%;top:20%;animation-delay:.6s"></span><span class="anim tw" style="left:80%;top:14%;animation-delay:1.4s"></span>',
-    oakmere:'<span class="anim smoke" style="left:58%;top:52%"></span><span class="anim smoke" style="left:58%;top:52%;animation-delay:1.1s"></span><span class="anim smoke" style="left:58%;top:52%;animation-delay:2.2s"></span><span class="anim firefly" style="left:30%;top:60%"></span><span class="anim firefly" style="left:70%;top:66%;animation-delay:2s"></span>'
+    figaro:'<span class="anim sand" style="left:63%;top:52%"></span><span class="anim sand" style="left:65%;top:54%;animation-delay:.9s"></span><span class="anim sand" style="left:61.5%;top:53%;animation-delay:1.7s"></span><span class="anim tw" style="left:20%;top:20%;animation-delay:.6s"></span><span class="anim tw" style="left:80%;top:14%;animation-delay:1.4s"></span>'
   };
 
-  const THUMBS = {};
+  // Games with their own picture file; these win over the legacy thumbnails.
+  const OWN_THUMBS = { oakmere: matchMedia("(prefers-reduced-motion: reduce)").matches ? "oakmere-card.jpg" : "oakmere-card.webp" };
+  const THUMBS = { ...OWN_THUMBS };
   let activeModalId = null;
 
   async function loadThumbsFromLegacy() {
@@ -621,7 +622,8 @@
         const block = html.match(/const\s+THUMBS\s*=\s*\{([\s\S]*?)\};/);
         if (!block) continue;
         for (const m of block[1].matchAll(/([a-z0-9_]+)\s*:\s*["'](data:image\/[^"']+)["']/gi)) {
-          THUMBS[m[1]] = m[2]; loaded++;
+          if (!OWN_THUMBS[m[1]]) THUMBS[m[1]] = m[2];
+          loaded++;
         }
         if (loaded > 0) break;
       } catch {}
