@@ -435,7 +435,7 @@
     <div class="hero-actions">
       <a class="btn-primary" href="#games">Explore Games</a>
       <a class="btn-secondary" href="#lab">Python Your Phone</a>
-      <a class="btn-secondary" href="https://sircrush27-hash.github.io/PythonYourPhone/" target="_blank" rel="noopener">Jump to Python ↗</a>
+      <a class="btn-secondary" href="https://sircrush27-hash.github.io/PythonYourPhone/">Jump to Python →</a>
       <button type="button" class="btn-secondary" id="randomBtn">Surprise Me ↻</button>
       <button type="button" class="btn-music" id="musicBtn" aria-pressed="false" aria-label="Play background music: Choose to Fight by Masashi Hamauzu"><span class="m-ico" aria-hidden="true">♪</span><span id="musicLabel">Choose to Fight — Masashi Hamauzu</span></button>
       <span class="music-note">The actual greatest Final Fantasy composition!</span>
@@ -731,7 +731,7 @@
     if (THUMBS[g.id]){ const img=document.createElement("img"); img.className="mhero-img"; img.src=THUMBS[g.id]; img.alt=g.title+" thumbnail"; mhead.appendChild(img); }
     mtitle.textContent=g.title; mtag.textContent=g.tag; mdesc.innerHTML=g.desc; mextra.innerHTML="";
     mchips.innerHTML=g.chips.map(c=>`<span class="chip">${esc(c)}</span>`).join("");
-    mplay.href=g.url; mplayLabel.textContent=g.soon?"Portal Under Repair":"Play Now"; mplay.toggleAttribute("disabled",g.soon);
+    mplay.target="_blank"; mplay.href=g.url; mplayLabel.textContent=g.soon?"Portal Under Repair":"Play Now"; mplay.toggleAttribute("disabled",g.soon);
     mrepo.href=g.repo; currentCopyUrl=g.url; showOverlay();
   }
   function openPythonModal(triggerEl){
@@ -743,7 +743,7 @@
     mtitle.textContent=PYTHON_COURSE.title; mtag.textContent=PYTHON_COURSE.tag; mdesc.innerHTML=PYTHON_COURSE.desc;
     mextra.innerHTML=`<ul class="weeks-list">${PYTHON_COURSE.weeks.map(([wk,n,b])=>`<li class="${b?"bonus":""}"><span>${esc(wk)}</span>${esc(n)}</li>`).join("")}</ul>`;
     mchips.innerHTML=PYTHON_COURSE.chips.map(c=>`<span class="chip">${esc(c)}</span>`).join("");
-    mplay.href=PYTHON_COURSE.url; mplayLabel.textContent="Start Day 1"; mplay.removeAttribute("disabled");
+    mplay.target="_self"; mplay.href=PYTHON_COURSE.url; mplayLabel.textContent="Start Day 1"; mplay.removeAttribute("disabled");
     mrepo.href=PYTHON_COURSE.repo; currentCopyUrl=PYTHON_COURSE.url; showOverlay();
   }
   function showOverlay(){ mcopy.textContent="Copy Link"; overlay.classList.add("show"); document.body.style.overflow="hidden"; document.getElementById("closex").focus({preventScroll:true}); }
